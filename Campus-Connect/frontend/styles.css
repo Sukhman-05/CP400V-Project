@@ -1,0 +1,18 @@
+:root { font: 16px/1.55 system-ui, sans-serif; color: #142924; background: #eef5f1; }
+body { margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 3.5rem 1.4rem; }
+header { margin-bottom: 2rem; }
+header p { margin: 0.5rem 0; }
+header p:first-child { color: #226756; font-weight: 700; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; margin: 0; letter-spacing: -.06em; }
+h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+.forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+section { background: #fff; border: 1px solid #cadbd2; border-radius: 1rem; padding: 1.4rem; }
+form { display: grid; gap: .6rem; }
+label { font-weight: 600; }
+input, select, button { font: inherit; border: 1px solid #829d91; border-radius: .45rem; padding: .65rem; min-width: 0; }
+button { margin-top: .6rem; background: #175745; color: white; border: 0; cursor: pointer; width: fit-content; font-weight: 650; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #0f75ac; outline-offset: 2px; }
+#receipt { margin-top: 1rem; overflow-wrap: anywhere; }
+#receipt p { margin: .35rem 0; }

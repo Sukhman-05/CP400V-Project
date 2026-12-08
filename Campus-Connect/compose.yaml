@@ -1,0 +1,72 @@
+name: campus-connect
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${PORTAL_PORT:-8080}:8080"
+    networks: [web]
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 32
+  backend:
+    build: ./backend
+    environment:
+      PGHOST: db
+      PGDATABASE: portal
+      PGUSER: portal_app
+      PGCONNECT_TIMEOUT: "3"
+    secrets: [app_password]
+    networks: [web, data]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    restart: unless-stopped
+  db:
+    build: ./database
+    environment:
+      POSTGRES_DB: portal
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password, app_password]
+    volumes:
+      - portal_data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U postgres -d portal"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.75
+    pids_limit: 80
+    restart: unless-stopped
+
+networks:
+  web:
+  data:
+    internal: true
+volumes:
+  portal_data:
+secrets:
+  db_admin_password:
+    file: ./.secrets/db-admin-password
+  app_password:
+    file: ./.secrets/app-password

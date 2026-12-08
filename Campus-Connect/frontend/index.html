@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><p>Student Services</p><h1>Campus Connect</h1><p>Submit a sample request or check its status. Use fictional details only.</p></header>
+  <div class="forms">
+    <section>
+      <h2>Submit a request</h2>
+      <form id="create">
+        <label for="category">Category</label>
+        <select id="category" name="category"><option>Advising</option><option>Enrollment</option><option>IT Support</option></select>
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" placeholder="Example: Course planning question" required minlength="3" maxlength="120">
+        <button>Submit request</button>
+      </form>
+    </section>
+    <section>
+      <h2>Check request status</h2>
+      <form id="lookup">
+        <label for="request-id">Request ID</label>
+        <input id="request-id" name="id" required placeholder="Paste the ID from your receipt">
+        <button>Check status</button>
+      </form>
+    </section>
+  </div>
+  <section id="receipt" aria-live="polite" hidden>
+    <h2 id="receipt-title"></h2>
+    <div id="receipt-details"></div>
+  </section>
+</main>
+</body>
+</html>
